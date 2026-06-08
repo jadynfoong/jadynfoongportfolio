@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadyn Foong — Industrial Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0e;
+    --bg2: #161614;
+    --bg3: #1e1e1b;
+    --fg: #e8e4dc;
+    --fg2: #9e9a91;
+    --fg3: #4a4843;
+    --accent: #c8b89a;
+    --accent2: #8c7a62;
+    --border: rgba(200,184,154,0.1);
+    --border2: rgba(200,184,154,0.2);
+    --sans: 'Instrument Sans', sans-serif;
+    --serif: 'Cormorant Garamond', serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,184,154,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s linear, width 0.25s, height 0.25s, border-color 0.25s;
+  }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 14px; height: 14px; }
+  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 52px; height: 52px; border-color: var(--accent); }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(15,15,14,0.9) 0%, transparent 100%);
+    backdrop-filter: blur(0px);
+    z-index: -1;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--fg);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg2);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--fg); }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 30%, rgba(40,35,28,0.6) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,184,154,0.04) 0%, transparent 60%);
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.15'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--fg3);
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.2s forwards;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--fg2);
+    max-width: 440px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+  .hero-cta {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent2);
+    padding-bottom: 2px;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .hero-cta:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-divider { width: 1px; height: 20px; background: var(--fg3); }
+  .hero-location {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+  }
+
+  /* Section layout */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent2);
+    opacity: 0.4;
+  }
+
+  /* Projects grid */
+  #projects { background: var(--bg); }
+  .projects-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+  }
+  .projects-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    max-width: 500px;
+  }
+  .projects-heading em { font-style: italic; color: var(--accent); }
+  .projects-year {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  .project-list { display: flex; flex-direction: column; }
+  .project-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.3s;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg3);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+  .project-item:hover::before { transform: scaleX(1); }
+  .project-item > * { position: relative; z-index: 1; }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+  }
+  .project-info { display: flex; flex-direction: column; gap: 0.25rem; }
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    transition: color 0.3s;
+  }
+  .project-item:hover .project-name { color: var(--accent); }
+  .project-desc {
+    font-size: 0.8rem;
+    color: var(--fg2);
+    letter-spacing: 0.03em;
+  }
+  .project-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .project-item:hover .tag { border-color: var(--border2); color: var(--fg2); }
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--fg3);
+    transition: transform 0.3s, color 0.3s;
+    padding-left: 1rem;
+  }
+  .project-item:hover .project-arrow { transform: translate(4px, -4px); color: var(--accent); }
+
+  /* About */
+  #about {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about-intro {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+  .about-intro em { font-style: italic; color: var(--accent); }
+  .about-body {
+    font-size: 0.85rem;
+    color: var(--fg2);
+    line-height: 1.9;
+    margin-top: 1.5rem;
+  }
+  .about-right { display: flex; flex-direction: column; gap: 2rem; }
+  .about-block-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 0.75rem;
+  }
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-name {
+    font-size: 0.82rem;
+    color: var(--fg);
+    font-weight: 300;
+  }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--fg3);
+    letter-spacing: 0.08em;
+  }
+  .award-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .award-title { font-size: 0.85rem; color: var(--fg); margin-bottom: 0.2rem; }
+  .award-detail {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--fg3);
+    letter-spacing: 0.05em;
+  }
+
+  /* Project detail sections */
+  .project-section {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .project-section:nth-child(even) { background: var(--bg2); }
+  .project-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 4rem;
+  }
+  .project-header-left {}
+  .project-section-num {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+  .project-section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+  .project-section-title em { font-style: italic; color: var(--accent); }
+  .project-section-sub {
+    font-size: 0.8rem;
+    color: var(--fg2);
+    margin-top: 0.5rem;
+  }
+  .project-header-right {
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--fg2);
+    line-height: 1.9;
+  }
+  .project-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .project-meta-item {}
+  .project-meta-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg3);
+    margin-bottom: 0.25rem;
+  }
+  .project-meta-val {
+    font-size: 0.82rem;
+    color: var(--fg);
+  }
+
+  /* Process steps */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .process-step {
+    background: var(--bg);
+    padding: 1.5rem;
+  }
+  .project-section:nth-child(even) .process-step { background: var(--bg2); }
+  .process-step-num {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+  .process-step-title {
+    font-size: 0.85rem;
+    color: var(--fg);
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+  .process-step-desc {
+    font-size: 0.75rem;
+    color: var(--fg3);
+    line-height: 1.6;
+  }
+
+  /* Key features */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .feature-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 30px; height: 2px;
+    background: var(--accent2);
+  }
+  .feature-title {
+    font-size: 0.82rem;
+    color: var(--fg);
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+  }
+  .feature-desc {
+    font-size: 0.75rem;
+    color: var(--fg3);
+    line-height: 1.7;
+  }
+
+  /* Contact */
+  #contact {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent); }
+  .contact-sub {
+    font-size: 0.85rem;
+    color: var(--fg2);
+    margin-top: 1.5rem;
+    max-width: 360px;
+    line-height: 1.8;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .contact-link-item:hover { border-color: var(--accent2); }
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg3);
+  }
+  .contact-link-val {
+    font-size: 0.9rem;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .contact-link-item:hover .contact-link-val { color: var(--accent); }
+  .contact-link-arrow { font-size: 0.9rem; }
+
+  /* Footer */
+  footer {
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+  }
+  .footer-made {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--fg3);
+    letter-spacing: 0.1em;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    background: var(--bg2);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--fg3);
+    flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--accent); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    #hero { padding: 0 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero-scroll-hint { display: none; }
+    .about-grid, .project-header, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-intro { flex-direction: column; align-items: flex-start; }
+    .project-item { grid-template-columns: 50px 1fr; }
+    .project-tags { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">Jadyn Foong</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-scroll-hint">Scroll to explore</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Industrial Design · Brunel University London · 2026</p>
+    <h1 class="hero-title">
+      Multi-disciplinary<br>designer — <em>making<br>things matter.</em>
+    </h1>
+    <p class="hero-sub">
+      I'm Jadyn Foong Shan Yi. I create work that centres creativity, accessibility, and effective solutions to excite everyday lives.
+    </p>
+    <div class="hero-meta">
+      <a href="#projects" class="hero-cta">View Projects</a>
+      <div class="hero-divider"></div>
+      <a href="mailto:jadynfoong@gmail.com" class="hero-cta">Get in Touch</a>
+      <div class="hero-divider"></div>
+      <span class="hero-location">London, UK</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Fixperts Competition <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Halo Luxury Speaker <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Brunel Brand Redesign <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">London × Shanghai <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">CAD Modelling <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Industrial Design <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">SolidWorks <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">User Research <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Fixperts Competition <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Halo Luxury Speaker <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Brunel Brand Redesign <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">London × Shanghai <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">CAD Modelling <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">Industrial Design <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">SolidWorks <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">User Research <span class="marquee-dot">·</span></span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <div class="projects-intro reveal">
+    <h2 class="projects-heading">Four projects.<br><em>Each one a story.</em></h2>
+    <div class="projects-year">
+      <div>2024 — 2026</div>
+      <div style="color: var(--fg3); font-family: var(--mono); font-size: 0.65rem; margin-top: 0.25rem; letter-spacing: 0.1em;">BRUNEL UNIVERSITY LONDON</div>
+    </div>
+  </div>
+
+  <div class="project-list">
+    <a href="#project-01" class="project-item reveal">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <span class="project-name">Fixperts — Sophie's Knife Guard</span>
+        <span class="project-desc">Award-winning accessibility product for visually impaired user</span>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Research</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">CAD</span>
+        <span class="tag">Award</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#project-02" class="project-item reveal">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <span class="project-name">Halo — Luxury Speaker</span>
+        <span class="project-desc">Monochrome high-end audio product with organic curvature</span>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Product Design</span>
+        <span class="tag">Electronics</span>
+        <span class="tag">SolidWorks</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#project-03" class="project-item reveal">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <span class="project-name">Brunel Design School — Brand Redesign</span>
+        <span class="project-desc">New visual identity: logo, typography, colour, microsite & wayfinding</span>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Branding</span>
+        <span class="tag">Identity</span>
+        <span class="tag">Digital</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#project-04" class="project-item reveal">
+      <span class="project-num">04</span>
+      <div class="project-info">
+        <span class="project-name">London × Shanghai — Coin Competition</span>
+        <span class="project-desc">Commemorative coin celebrating UK–China waterway connections</span>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Illustration</span>
+        <span class="tag">CAD</span>
+        <span class="tag">Cultural</span>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- PROJECT 01 -->
+<div class="project-section" id="project-01">
+  <section>
+    <div class="section-label">Project 01 — Fixperts Competition</div>
+    <div class="project-header reveal">
+      <div class="project-header-left">
+        <div class="project-section-num">01</div>
+        <h2 class="project-section-title">Sophie's<br><em>Knife Guard</em></h2>
+        <p class="project-section-sub">RCA Helen Hamlyn Fixperts Award — 2025 Winner</p>
+      </div>
+      <div class="project-header-right">
+        <p>Sophie's Knife Guard is a sustainable, bespoke product that helps our visually impaired client feel more confident using a knife in the kitchen. Designed over 8 weeks as part of a team of 6, with my focus on research and prototyping.</p>
+        <p style="margin-top: 1rem;">The product won the 2025 RCA Helen Hamlyn Fixperts Award — a social innovation competition helping designers engage with local communities through meaningful design intervention.</p>
+        <div class="project-meta-row">
+          <div class="project-meta-item">
+            <div class="project-meta-label">Timeline</div>
+            <div class="project-meta-val">8 Weeks</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Team</div>
+            <div class="project-meta-val">Group of 6</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">My Role</div>
+            <div class="project-meta-val">Research & Prototyping</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Award</div>
+            <div class="project-meta-val">2025 RCA Helen Hamlyn</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-label" style="margin-bottom: 1.5rem;">User Persona</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-title">Sophie, 21</div>
+          <div class="feature-desc">Game Design student at Brunel University London. Conditions: cataracts, glaucoma, aniridia — resulting in lack of depth perception.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">The Problem</div>
+          <div class="feature-desc">Sophie's deteriorating eyesight makes it difficult and unsafe to chop food, leading to expensive prepackaged food and unnecessary plastic waste.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Design Brief</div>
+          <div class="feature-desc">Protect the thumb and forefinger without decreasing hand movement — bespoke, sustainable, durable, minimal, and sanitary.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="process-step-num">01.1</div>
+        <div class="process-step-title">Research</div>
+        <div class="process-step-desc">Introductory interview with Sophie, identifying pincer-like designs to protect thumb and forefinger specifically.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">01.2</div>
+        <div class="process-step-title">Ideation</div>
+        <div class="process-step-desc">Sketched initial ideas exploring forms. Focused on designs that gave individual finger control with thumb and forefinger protection.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">01.3</div>
+        <div class="process-step-title">Prototyping</div>
+        <div class="process-step-desc">Foam and cardboard prototypes built from Sophie's hand measurements. Materials considered: wood and stainless steel (no microplastics).</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">01.4</div>
+        <div class="process-step-title">User Testing</div>
+        <div class="process-step-desc">Sophie tested prototypes on her usual foods. Feedback: more thumb coverage, flexibility, individual finger control in one design.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">01.5</div>
+        <div class="process-step-title">Final Prototype</div>
+        <div class="process-step-desc">Merged and improved designs — increased range of movement, extra thumb coverage, easier to pick up food. Fit adjusted to prevent slipping.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">01.6</div>
+        <div class="process-step-title">CAD Model</div>
+        <div class="process-step-desc">SolidWorks model constructed from fitted prototype, testing materials and proportions prior to award submission.</div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 3rem;">
+      <div class="section-label" style="margin-bottom: 1.5rem;">Key Features</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-title">Walnut & Oak Wood</div>
+          <div class="feature-desc">Sustainable, lightweight, sanitary material choice eliminating microplastic contamination.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Oil & Wax Finish</div>
+          <div class="feature-desc">Water resistant coating that prevents mould growth while maintaining a natural aesthetic.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Stainless Steel Hinges</div>
+          <div class="feature-desc">Allows smooth, wide range of movement across all four fingers simultaneously.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Interior Foam Pads</div>
+          <div class="feature-desc">Prevents slippage during use, ensuring safety and confidence when chopping food.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECT 02 -->
+<div class="project-section" id="project-02">
+  <section>
+    <div class="section-label">Project 02 — Product Design</div>
+    <div class="project-header reveal">
+      <div class="project-header-left">
+        <div class="project-section-num">02</div>
+        <h2 class="project-section-title"><em>Halo</em><br>Luxury Speaker</h2>
+        <p class="project-section-sub">Monochrome · High-End Audio · Individual Project</p>
+      </div>
+      <div class="project-header-right">
+        <p>HALO is a speaker designed for the high end auditory market with smooth curves and clean edges that keep modernism and minimalism in mind.</p>
+        <p style="margin-top: 1rem;">The final render presents Halo as a sleek and immersive speaker concept, combining organic curvature, controlled detailing and premium material finishes to create a clean contemporary aesthetic. The monochrome model was 3D printed and assembled.</p>
+        <div class="project-meta-row">
+          <div class="project-meta-item">
+            <div class="project-meta-label">Timeline</div>
+            <div class="project-meta-val">9 Weeks</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Team</div>
+            <div class="project-meta-val">Individual</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Tools</div>
+            <div class="project-meta-val">SolidWorks, PCB Soldering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="process-step-num">02.1</div>
+        <div class="process-step-title">Research</div>
+        <div class="process-step-desc">Physical logbook documenting environment, user, and existing product research. Assessed on rigorous process documentation.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02.2</div>
+        <div class="process-step-title">Ideation</div>
+        <div class="process-step-desc">Explored different speaker forms, layouts and interaction methods through quick iterative sketching for a more immersive, playful experience.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02.3</div>
+        <div class="process-step-title">Further Development</div>
+        <div class="process-step-desc">Refined form language, transparency, touchpoints and internal layouts. Tested scale, proportion and functionality before CAD work.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02.4</div>
+        <div class="process-step-title">Electronics</div>
+        <div class="process-step-desc">Individually soldered electronic components onto PCB, developing understanding of circuit integration and spatial constraints.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02.5</div>
+        <div class="process-step-title">CAD Model</div>
+        <div class="process-step-desc">Final digital assembly exploring internal component integration, manufacturable part separation and overall product proportions.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02.6</div>
+        <div class="process-step-title">Final Model</div>
+        <div class="process-step-desc">3D printed and assembled. Windows removed to reduce bulkiness. Monochrome finish reinforces the premium, minimal aesthetic.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECT 03 -->
+<div class="project-section" id="project-03">
+  <section>
+    <div class="section-label">Project 03 — Brand Identity</div>
+    <div class="project-header reveal">
+      <div class="project-header-left">
+        <div class="project-section-num">03</div>
+        <h2 class="project-section-title">Brunel Design<br>School — <em>Brand Redesign</em></h2>
+        <p class="project-section-sub">Logo · Typography · Colour · Microsite · Wayfinding</p>
+      </div>
+      <div class="project-header-right">
+        <p>A new visual identity for Brunel Design School: bold geometric logo, refreshed colour palette, typography, and brand system applied across a microsite, posters, and wayfinding.</p>
+        <p style="margin-top: 1rem;">This project explored a new visual identity for Brunel Design School, applying the identity across different print and digital outcomes using research, experimentation and design development to create a consistent, professional and user-focused brand system.</p>
+        <div class="project-meta-row">
+          <div class="project-meta-item">
+            <div class="project-meta-label">Timeline</div>
+            <div class="project-meta-val">8 Weeks</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Team</div>
+            <div class="project-meta-val">Individual</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Deliverables</div>
+            <div class="project-meta-val">Logo · Microsite · Wayfinding</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="process-step-num">03.1</div>
+        <div class="process-step-title">Monogram Ideation</div>
+        <div class="process-step-desc">Experimented with monogram techniques to represent Brunel Design School through acronym-based identity forms and structures.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03.2</div>
+        <div class="process-step-title">Exploration</div>
+        <div class="process-step-desc">Detailed exploration of layouts, shapes, words and initials. Selected strongest concept for further development.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03.3</div>
+        <div class="process-step-title">Logo System</div>
+        <div class="process-step-desc">Final bold geometric logo with clear usage guidelines, spacing rules, and approved colour variations.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03.4</div>
+        <div class="process-step-title">Brand Guidelines</div>
+        <div class="process-step-desc">Comprehensive brand guidelines including colour palette, typography system, spacing and do/don't usage rules.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03.5</div>
+        <div class="process-step-title">Microsite</div>
+        <div class="process-step-desc">Homepage and courses page designed applying the new brand. Multiple responsive mockups across device sizes.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03.6</div>
+        <div class="process-step-title">Wayfinding</div>
+        <div class="process-step-desc">Physical wayfinding signage mockups showing the brand applied in real-world campus environments.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECT 04 -->
+<div class="project-section" id="project-04">
+  <section>
+    <div class="section-label">Project 04 — Coin Competition</div>
+    <div class="project-header reveal">
+      <div class="project-header-left">
+        <div class="project-section-num">04</div>
+        <h2 class="project-section-title">London <em>×</em><br>Shanghai</h2>
+        <p class="project-section-sub">Commemorative Coin · Cultural Exchange · 2 Weeks</p>
+      </div>
+      <div class="project-header-right">
+        <p>In this project I explore the cultural, historical, and architectural connections between two global powers: UK and China. The design is a commemorative coin celebrating and bringing awareness to our waterways — connected even though miles apart.</p>
+        <p style="margin-top: 1rem;">Research involved a visit to the Victoria & Albert Museum in South Kensington for historical and cultural reference material. The final coin was developed and rendered in SolidWorks.</p>
+        <div class="project-meta-row">
+          <div class="project-meta-item">
+            <div class="project-meta-label">Timeline</div>
+            <div class="project-meta-val">2 Weeks</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Team</div>
+            <div class="project-meta-val">Individual</div>
+          </div>
+          <div class="project-meta-item">
+            <div class="project-meta-label">Tools</div>
+            <div class="project-meta-val">SolidWorks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-title">China Side — Long Tan Lake Bridge</div>
+          <div class="feature-desc">Bridge from Long Tan Lake Park (Lóngtánhú Gōngyuán, "Pool of the Dragon") with traditional Chinese architecture. Chinese water lotus depicted underneath; border of hornwort native to the UK.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">UK Side — The Ironbridge</div>
+          <div class="feature-desc">The Ironbridge, the world's first cast-iron bridge, a UNESCO World Heritage site. Flora: curly pond weed, water crowfoot, water violet. Border: horsetail (Equisetum arvense), used in traditional Chinese medicine.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Research Process</div>
+          <div class="feature-desc">Visited the Victoria & Albert Museum, South Kensington, for inspiration and historical research. Multiple sketches of displayed artefacts informed the final motif selection.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">CAD Development</div>
+          <div class="feature-desc">Final coin developed entirely in SolidWorks, with detailed renders showcasing the etched illustrative detail on both sides.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div>
+      <p class="about-intro reveal">
+        您好! I'm Jadyn — a <em>multi-disciplinary designer</em> who loves simple but impactful ideas.
+      </p>
+      <p class="about-body reveal">
+        Studying Industrial Design at Brunel University London, I create work that centres creativity, accessibility, and effective solutions to excite everyday lives. I love a good CAD project and believe the best designs start with real human conversations.<br><br>
+        Check out my work and don't hesitate to get in touch — I can't wait to see what we do together.
+      </p>
+    </div>
+    <div class="about-right">
+      <div class="reveal">
+        <div class="about-block-label">Skills & Tools</div>
+        <div class="skills-list">
+          <div class="skill-row">
+            <span class="skill-name">SolidWorks / CAD Modelling</span>
+            <span class="skill-tag">3D Design</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Physical Prototyping</span>
+            <span class="skill-tag">Making</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">User Research & Testing</span>
+            <span class="skill-tag">UX Process</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Brand Identity & Visual Systems</span>
+            <span class="skill-tag">Graphic Design</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Electronics & PCB Soldering</span>
+            <span class="skill-tag">Engineering</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Illustration & Ideation Sketching</span>
+            <span class="skill-tag">Drawing</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="about-block-label">Recognition</div>
+        <div class="award-item">
+          <div class="award-title">2025 RCA Helen Hamlyn Fixperts Award</div>
+          <div class="award-detail">Winner — Sophie's Knife Guard Documentary Submission</div>
+        </div>
+        <div class="award-item">
+          <div class="award-title">Brunel University London</div>
+          <div class="award-detail">BA Industrial Design · 2022 – 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label">Contact</div>
+      <h2 class="contact-heading reveal">Let's make<br><em>something</em><br>together.</h2>
+      <p class="contact-sub reveal">Whether it's a collaboration, commission, or just to say hello — I'd love to hear from you.</p>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:jadynfoong@gmail.com" class="contact-link-item">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-val">jadynfoong@gmail.com <span class="contact-link-arrow">↗</span></span>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link-item">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-val">Jadyn Foong Shan Yi <span class="contact-link-arrow">↗</span></span>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="contact-link-item">
+        <span class="contact-link-label">Instagram</span>
+        <span class="contact-link-val">@jadynfoong <span class="contact-link-arrow">↗</span></span>
+      </a>
+      <div class="contact-link-item" style="cursor: default; border-bottom: 1px solid var(--border);">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-val" style="color: var(--fg2);">London, United Kingdom</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 Jadyn Foong Shan Yi — Industrial Design Portfolio</span>
+  <span class="footer-made">Brunel University London</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
